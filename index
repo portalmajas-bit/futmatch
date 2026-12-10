@@ -27,24 +27,21 @@
     };
   </script>
   <style>
-    html,
-    body {
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+    html {
+      -webkit-overflow-scrolling: touch;
     }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     button,
     a,
     input,
-    select,
-    label,
-    [onclick] {
+    select {
       touch-action: manipulation;
     }
 
@@ -1198,19 +1195,21 @@
       }, 2400);
     }
 
+    function syncBodyScrollLock() {
+      const anyOpen = ['modal-assist', 'modal-sub', 'modal-confirm'].some(
+        mId => !document.getElementById(mId).classList.contains('hidden')
+      );
+      document.body.style.overflowY = anyOpen ? 'hidden' : '';
+    }
+
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
-      const anyOpen = ['modal-assist', 'modal-sub', 'modal-confirm'].some(
-        mId => !document.getElementById(mId).classList.contains('hidden')
-      );
-      if (!anyOpen) {
-        document.body.style.overflow = '';
-      }
+      syncBodyScrollLock();
     }
 
     window.addEventListener('keydown', (e) => {
